@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Model artifacts
+models/*.pkl
+models/*.joblib
+
+# Logs
+logs/
+
+# Data
+data/
