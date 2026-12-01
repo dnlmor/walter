@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "description": "Colour families for the catalogue's baseColour values (increment 2, approved 2026-12-01). Hand-written styling heuristics, NOT learned or validated; the blind ratings of notebook 05 are the only evidence for or against them.",
+  "families": [
+    "black",
+    "white",
+    "grey",
+    "beige",
+    "brown",
+    "blue",
+    "red",
+    "green",
+    "yellow",
+    "orange",
+    "pink",
+    "purple",
+    "metallic",
+    "unknown"
+  ],
+  "unknown_family": "unknown",
+  "pair_scores": {
+    "unknown": 0.5,
+    "neutral": 1.0,
+    "same_family": 0.75,
+    "different_family": 0.25
+  },
+  "rule_order": "unknown (either colour Multi or missing) first, then neutral (either colour neutral), then same family, else different family",
+  "colours": {
+    "Black": {
+      "family": "black",
+      "neutral": true
+    },
+    "White": {
+      "family": "white",
+      "neutral": true
+    },
+    "Off White": {
+      "family": "white",
+      "neutral": true
+    },
+    "Cream": {
+      "family": "white",
+      "neutral": true
+    },
+    "Grey": {
+      "family": "grey",
+      "neutral": true
+    },
+    "Grey Melange": {
+      "family": "grey",
+      "neutral": true
+    },
+    "Charcoal": {
+      "family": "grey",
+      "neutral": true
+    },
+    "Steel": {
+      "family": "grey",
+      "neutral": true
+    },
+    "Beige": {
+      "family": "beige",
+      "neutral": true
+    },
+    "Khaki": {
+      "family": "beige",
+      "neutral": true
+    },
+    "Nude": {
+      "family": "beige",
+      "neutral": true
+    },
+    "Skin": {
+      "family": "beige",
+      "neutral": true
+    },
+    "Taupe": {
+      "family": "beige",
+      "neutral": true
+    },
+    "Brown": {
+      "family": "brown",
+      "neutral": true
+    },
+    "Tan": {
+      "family": "brown",
+      "neutral": true
+    },
+    "Coffee Brown": {
+      "family": "brown",
+      "neutral": true
+    },
+    "Mushroom Brown": {
+      "family": "brown",
+      "neutral": true
+    },
+    "Blue": {
+      "family": "blue",
+      "neutral": false
+    },
+    "Navy Blue": {
+      "family": "blue",
+      "neutral": true
+    },
+    "Teal": {
+      "family": "blue",
+      "neutral": false
+    },
+    "Turquoise Blue": {
+      "family": "blue",
+      "neutral": false
+    },
+    "Red": {
+      "family": "red",
+      "neutral": false
+    },
+    "Maroon": {
+      "family": "red",
+      "neutral": false
+    },
+    "Burgundy": {
+      "family": "red",
+      "neutral": false
+    },
+    "Green": {
+      "family": "green",
+      "neutral": false
+    },
+    "Olive": {
+      "family": "green",
+      "neutral": false
+    },
+    "Sea Green": {
+      "family": "green",
+      "neutral": false
+    },
+    "Lime Green": {
+      "family": "green",
+      "neutral": false
+    },
+    "Fluorescent Green": {
+      "family": "green",
+      "neutral": false
+    },
+    "Yellow": {
+      "family": "yellow",
+      "neutral": false
+    },
+    "Mustard": {
+      "family": "yellow",
+      "neutral": false
+    },
+    "Orange": {
+      "family": "orange",
+      "neutral": false
+    },
+    "Rust": {
+      "family": "orange",
+      "neutral": false
+    },
+    "Peach": {
+      "family": "orange",
+      "neutral": false
+    },
+    "Pink": {
+      "family": "pink",
+      "neutral": false
+    },
+    "Rose": {
+      "family": "pink",
+      "neutral": false
+    },
+    "Magenta": {
+      "family": "pink",
+      "neutral": false
+    },
+    "Purple": {
+      "family": "purple",
+      "neutral": false
+    },
+    "Lavender": {
+      "family": "purple",
+      "neutral": false
+    },
+    "Mauve": {
+      "family": "purple",
+      "neutral": false
+    },
+    "Silver": {
+      "family": "metallic",
+      "neutral": true
+    },
+    "Gold": {
+      "family": "metallic",
+      "neutral": true
+    },
+    "Bronze": {
+      "family": "metallic",
+      "neutral": true
+    },
+    "Copper": {
+      "family": "metallic",
+      "neutral": true
+    },
+    "Metallic": {
+      "family": "metallic",
+      "neutral": true
+    },
+    "Multi": {
+      "family": "unknown",
+      "neutral": false
+    }
+  }
+}
