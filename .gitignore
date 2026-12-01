@@ -1,8 +1,10 @@
 # Python
 __pycache__/
 *.py[cod]
+.venv/
 venv/
 .env
+.pytest_cache/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -17,5 +19,6 @@ models/*.joblib
 # Logs
 logs/
 
-# Data
-data/
+# Data: ignore everything in data/ except its README
+data/*
+!data/README.md

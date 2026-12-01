@@ -1,0 +1,105 @@
+{
+  "status": "DRAFT - review before freezing",
+  "tiers_price_units": {
+    "Men": {
+      "low": 3000,
+      "medium": 5000,
+      "high": 9000
+    },
+    "Women": {
+      "low": 2500,
+      "medium": 4000,
+      "high": 7500
+    }
+  },
+  "briefs": [
+    {
+      "id": "D01",
+      "text": "Hanging out with friends at the mall on a Saturday.",
+      "gender": "Men",
+      "budget_tier": "medium",
+      "budget": 5000,
+      "occasion": "casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "D02",
+      "text": "Shopping day in town, stylish but practical.",
+      "gender": "Women",
+      "budget_tier": "high",
+      "budget": 7500,
+      "occasion": "casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "D03",
+      "text": "Outdoor football training session.",
+      "gender": "Men",
+      "budget_tier": "high",
+      "budget": 9000,
+      "occasion": "sports",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "D04",
+      "text": "Office internship, smart clothes on a student budget.",
+      "gender": "Women",
+      "budget_tier": "low",
+      "budget": 2500,
+      "occasion": "office",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "D05",
+      "text": "Business-casual networking event after work.",
+      "gender": "Men",
+      "budget_tier": "high",
+      "budget": 9000,
+      "occasion": "smart_casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "D06",
+      "text": "Brunch with friends, a dress would be nice.",
+      "gender": "Women",
+      "budget_tier": "medium",
+      "budget": 4000,
+      "occasion": "smart_casual",
+      "template": "one_piece_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "D07",
+      "text": "Going to a concert in the evening.",
+      "gender": "Men",
+      "budget_tier": "low",
+      "budget": 3000,
+      "occasion": "party",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "D08",
+      "text": "Birthday dinner, then drinks at a bar.",
+      "gender": "Women",
+      "budget_tier": "medium",
+      "budget": 4000,
+      "occasion": "party",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    }
+  ]
+}

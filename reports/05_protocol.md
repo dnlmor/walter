@@ -1,0 +1,85 @@
+# Notebook 05: evaluation protocol (pre-registered)
+
+**Status:** DRAFT, written 2026-12-01, before any scoring, outfit-generation or ranking code exists.
+**Freeze rule:** this file and `configs/briefs_test.json` are committed to git *before* the pipeline produces any outfit. The commit date is the proof of order. Any later change is listed in the change log at the bottom, with its reason.
+
+## 1. Questions
+- **H1 (main):** does combining image signals (CLIP image embeddings) with metadata signals (catalogue fields) give better outfits than either alone?
+- **Secondary:** does a low-weight Polyvore pair scorer (neutral text) improve on the combined system? Does every configuration beat random feasible outfits?
+
+## 2. What the system returns
+For each brief, a ranked list of **5 outfits**. Templates:
+- `top_bottom_shoes`: top + bottom + shoes
+- `one_piece_shoes`: one_piece + shoes (women's briefs only; the catalogue has no men's one-pieces)
+
+Outerwear and accessories are out of the evaluation (scope and rating time). They can be added later.
+
+## 3. Briefs
+- **Development briefs** (`configs/briefs_dev.json`, 8): used to tune weights and to debug. Outputs may be looked at freely.
+- **Test briefs** (`configs/briefs_test.json`, 20): run once, after everything is frozen (section 7). No output for a test brief is looked at before rating.
+- Balance of the test set: 10 men's / 10 women's; each occasion 4 times (2 men's, 2 women's); budget tiers 6 low / 8 medium / 6 high; 2 one-piece briefs; 4 briefs with an exclusion.
+- Occasions (fixed list): `casual`, `sports`, `office`, `smart_casual`, `party`.
+- Budget tiers, in price units (currency unknown). Derived roughly by summing per-slot price percentiles of the cleaned catalogue (about the 10-25th, 50th and 75-90th percentiles):
+
+| | low | medium | high |
+|---|---|---|---|
+| Men | 3,000 | 5,000 | 9,000 |
+| Women | 2,500 | 4,000 | 7,500 |
+
+- Feasibility check (automatic only, no browsing): every slot pool is non-empty after the hard filters and budget pruning. All 28 briefs pass (smallest pool: 320 one-pieces).
+- Who wrote them: drafted by the assistant on 2026-12-01 from general shopping situations, without looking at any system output (none exists), then reviewed by Daniel. Daniel is also the rater, which is a stated limitation (section 9).
+- Known hard cases, decided in advance: women's `office` (only 34 tops, 41 bottoms and 25 shoes carry usage = Formal) and `party` / `smart_casual` for everyone (fewer than 30 labelled products in total). Metadata is weak there, so these briefs are where image signals can show their value or their absence.
+
+## 4. Configurations (5)
+
+| Code | Signals | Role |
+|---|---|---|
+| R0 | hard filters + random choice (fixed seed) | floor |
+| M | catalogue fields only: colour rules, formality (article type + usage), occasion from `usage` and `attr_occasion`, price fit | H1: metadata alone |
+| V | CLIP image embeddings only: each item's image matched to the brief's occasion and style text | H1: image alone; also the "no rules" baseline |
+| MV | M + V, each score percentile-normalised within the brief's candidates, weights fixed on dev briefs | main system |
+| MV+P | MV + neutral-text Polyvore pair scorer at low weight | pair-scorer question |
+
+- Hard filters (gender with Unisex allowed, budget, exclusions, kids markers) apply to **all** configurations, including R0.
+- M uses no CLIP embedding at all; V uses no catalogue field except what the hard filters use. This keeps H1 clean.
+- The same post-processing applies to M, V, MV and MV+P: one product per name, and the diversity rule of `ranking.py`.
+- The high-weight pair-scorer configuration (old "C") is computed for diversity diagnostics only and is **not rated**.
+
+## 5. Rating
+- **Scale**, per outfit, for its brief:
+  - **2** = acceptable as is for this brief: the occasion fits, nothing clashes, formality is consistent
+  - **1** = acceptable with one item swapped, or fits the occasion only partly
+  - **0** = wrong for the brief, or a clear clash
+- Hard constraints (budget, gender, exclusions) are checked by code, not rated. Any violation is a bug and is fixed before rating.
+- **Blinding:** per brief, the outfits of all 5 configurations are pooled, duplicates (same product ids) removed, and the order shuffled with a fixed seed. The rater sees the brief text, the item images, names and prices, but not the configuration. The outfit-to-configuration key is saved to a separate file that is not opened until all ratings are saved.
+- **Consistency:** about 10% of the outfits are shown again, unannounced, at the end. Report the share of identical ratings and the weighted kappa. A second rater on a subset is optional.
+- **Workload estimate:** at most 500 outfits, probably 350 to 450 after removing duplicates; about 15 s each, so 1.5 to 2 hours, in several sessions. This is an estimate, to be replaced by the real count.
+
+## 6. Metrics and analysis
+- **Primary metrics:** Precision@5 (relevant = rating 2) and NDCG@5 (gains 0, 1, 2), computed per brief, then averaged over briefs.
+  - NDCG's ideal list is the best 5 ratings among **all** rated outfits of the brief (the pool), not the configuration's own list; otherwise five mediocre outfits would score 1.0.
+  - A configuration that returns fewer than 5 outfits gets 0 for the missing positions (Precision@5 keeps 5 as denominator).
+  - If no pooled outfit of a brief is rated above 0, its NDCG is undefined and the brief is dropped from NDCG comparisons (the number dropped is reported).
+  - Code: `src/evaluation/metrics.py` and `src/evaluation/rating.py`, tested in `tests/test_evaluation.py` before any rating exists.
+- **Primary comparisons (H1, fixed now):** MV vs M and MV vs V. Paired difference per brief, 95% bootstrap interval over briefs (10,000 resamples, fixed seed).
+- **Secondary:** MV+P vs MV; each configuration vs R0; Precision@5 with relevant = rating 1 or 2; results by occasion (descriptive only: 4 briefs per occasion is too few for intervals).
+- **Other measures:** diversity (distinct products in the 5 outfits; mean image distance between outfits), catalogue coverage over all briefs, budget use (outfit price / budget), constraint violations (must be 0).
+- **Failure analysis:** every MV outfit rated 0, with a short reason.
+- **Reporting rule:** every number with its interval; "no detectable difference" is reported as such, not as "equal".
+
+## 7. Freeze order
+1. This protocol + `briefs_test.json` committed.
+2. Pipeline built (increments 2 to 5), tuned on dev briefs only.
+3. Weights, seeds and code frozen and committed (tag or commit hash written here).
+4. Test briefs run once, rating sheet generated, ratings collected.
+5. Key opened, analysis run.
+
+## 8. Not claimed
+No online or business-impact claim. The occasion score is used only after its own check against `usage` / `attr_occasion` labels (increment 3). Results apply to this catalogue, these 20 briefs and this rater.
+
+## 9. Limitations (known in advance)
+One rater, who also designed the rules; 20 test briefs (intervals will be wide; differences of about 0.1 or less in Precision@5 may not be detectable, an estimate); prices in an unknown currency; `baseColour` is a single label even for printed items; the brief's structured fields are written by hand (the language-model extraction comes in Phase 4).
+
+## Change log
+- 2026-12-01: first draft.
+- 2026-12-01: NDCG ideal list, missing positions and undefined-NDCG rule made explicit; evaluation code written and tested (still before any outfit exists).

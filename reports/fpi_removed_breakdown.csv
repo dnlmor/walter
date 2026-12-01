@@ -1,0 +1,151 @@
+reason,masterCategory,subCategory,articleType,products
+no image file,Apparel,Topwear,Shirts,2
+no image file,Apparel,Bottomwear,Jeans,1
+no image file,Apparel,Topwear,Suits,1
+no image file,Apparel,Topwear,Tshirts,1
+not an adult age group,Apparel,Topwear,Tshirts,823
+not an adult age group,Apparel,Topwear,Tops,308
+not an adult age group,Apparel,Bottomwear,Shorts,139
+not an adult age group,Apparel,Topwear,Shirts,138
+not an adult age group,Footwear,Sandal,Sandals,110
+not an adult age group,Apparel,Dress,Dresses,108
+not an adult age group,Footwear,Shoes,Casual Shoes,87
+not an adult age group,Footwear,Flip Flops,Flip Flops,74
+not an adult age group,Apparel,Bottomwear,Capris,61
+not an adult age group,Apparel,Bottomwear,Jeans,61
+not an adult age group,Accessories,Watches,Watches,57
+not an adult age group,Apparel,Bottomwear,Skirts,52
+not an adult age group,Apparel,Bottomwear,Leggings,24
+not an adult age group,Footwear,Shoes,Sports Shoes,16
+not an adult age group,Apparel,Bottomwear,Trousers,15
+not an adult age group,Accessories,Gloves,Gloves,12
+not an adult age group,Apparel,Socks,Booties,12
+not an adult age group,Apparel,Topwear,Rompers,12
+not an adult age group,Accessories,Socks,Socks,10
+not an adult age group,Apparel,Innerwear,Innerwear Vests,9
+not an adult age group,Apparel,Topwear,Jackets,9
+not an adult age group,Apparel,Apparel Set,Clothing Set,8
+not an adult age group,Apparel,Topwear,Sweatshirts,7
+not an adult age group,Accessories,Headwear,Caps,6
+not an adult age group,Apparel,Bottomwear,Salwar,5
+not an adult age group,Apparel,Topwear,Kurtas,5
+not an adult age group,Apparel,Apparel Set,Kurta Sets,4
+not an adult age group,Accessories,Eyewear,Sunglasses,3
+not an adult age group,Apparel,Topwear,Waistcoat,3
+not an adult age group,Free Items,Free Gifts,Free Gifts,3
+not an adult age group,Accessories,Bags,Backpacks,2
+not an adult age group,Apparel,Topwear,Lehenga Choli,2
+not an adult age group,Accessories,Jewellery,Earrings,1
+not an adult age group,Apparel,Apparel Set,Swimwear,1
+not an adult age group,Apparel,Bottomwear,Churidar,1
+not an adult age group,Apparel,Topwear,Blazers,1
+not an adult age group,Footwear,Sandal,Sports Sandals,1
+not an adult age group,Personal Care,Skin Care,Sunscreen,1
+not mapped to an outfit slot,Accessories,Wallets,Wallets,933
+not mapped to an outfit slot,Apparel,Innerwear,Briefs,849
+not mapped to an outfit slot,Accessories,Socks,Socks,676
+not mapped to an outfit slot,Personal Care,Fragrance,Perfume and Body Mist,605
+not mapped to an outfit slot,Apparel,Innerwear,Bra,477
+not mapped to an outfit slot,Accessories,Jewellery,Earrings,416
+not mapped to an outfit slot,Personal Care,Fragrance,Deodorant,347
+not mapped to an outfit slot,Personal Care,Nails,Nail Polish,329
+not mapped to an outfit slot,Personal Care,Lips,Lipstick,315
+not mapped to an outfit slot,Apparel,Innerwear,Innerwear Vests,233
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Nightdress,189
+not mapped to an outfit slot,Accessories,Jewellery,Pendant,176
+not mapped to an outfit slot,Accessories,Jewellery,Necklace and Chains,160
+not mapped to an outfit slot,Personal Care,Lips,Lip Gloss,144
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Night suits,141
+not mapped to an outfit slot,Apparel,Innerwear,Trunk,140
+not mapped to an outfit slot,Accessories,Jewellery,Ring,118
+not mapped to an outfit slot,Accessories,Accessories,Accessory Gift Set,111
+not mapped to an outfit slot,Accessories,Cufflinks,Cufflinks,106
+not mapped to an outfit slot,Accessories,Bags,Duffel Bag,88
+not mapped to an outfit slot,Free Items,Free Gifts,Free Gifts,88
+not mapped to an outfit slot,Personal Care,Makeup,Kajal and Eyeliner,86
+not mapped to an outfit slot,Accessories,Jewellery,Bangle,85
+not mapped to an outfit slot,Accessories,Bags,Laptop Bag,81
+not mapped to an outfit slot,Personal Care,Makeup,Foundation and Primer,76
+not mapped to an outfit slot,Accessories,Jewellery,Bracelet,66
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Lounge Pants,61
+not mapped to an outfit slot,Accessories,Jewellery,Jewellery Set,58
+not mapped to an outfit slot,Personal Care,Fragrance,Fragrance Gift Set,57
+not mapped to an outfit slot,Personal Care,Skin,Face Moisturisers,54
+not mapped to an outfit slot,Personal Care,Makeup,Highlighter and Blush,53
+not mapped to an outfit slot,Apparel,Innerwear,Boxers,52
+not mapped to an outfit slot,Personal Care,Makeup,Compact,49
+not mapped to an outfit slot,Personal Care,Lips,Lip Liner,48
+not mapped to an outfit slot,Accessories,Bags,Mobile Pouch,47
+not mapped to an outfit slot,Apparel,Topwear,Suspenders,40
+not mapped to an outfit slot,Apparel,Innerwear,Camisoles,39
+not mapped to an outfit slot,Accessories,Mufflers,Mufflers,38
+not mapped to an outfit slot,Accessories,Bags,Messenger Bag,34
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Lounge Shorts,34
+not mapped to an outfit slot,Apparel,Bottomwear,Stockings,32
+not mapped to an outfit slot,Apparel,Bottomwear,Tracksuits,29
+not mapped to an outfit slot,Personal Care,Makeup,Eyeshadow,28
+not mapped to an outfit slot,Personal Care,Skin Care,Face Wash and Cleanser,28
+not mapped to an outfit slot,Personal Care,Skin Care,Sunscreen,24
+not mapped to an outfit slot,Accessories,Shoe Accessories,Shoe Accessories,23
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Bath Robe,20
+not mapped to an outfit slot,Personal Care,Hair,Hair Colour,19
+not mapped to an outfit slot,Accessories,Bags,Waist Pouch,17
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Baby Dolls,16
+not mapped to an outfit slot,Personal Care,Eyes,Kajal and Eyeliner,16
+not mapped to an outfit slot,Personal Care,Lips,Lip Care,16
+not mapped to an outfit slot,Accessories,Accessories,Travel Accessory,15
+not mapped to an outfit slot,Personal Care,Eyes,Eyeshadow,14
+not mapped to an outfit slot,Apparel,Bottomwear,Swimwear,13
+not mapped to an outfit slot,Personal Care,Eyes,Mascara,13
+not mapped to an outfit slot,Sporting Goods,Sports Equipment,Basketballs,13
+not mapped to an outfit slot,Accessories,Bags,Rucksacks,11
+not mapped to an outfit slot,Personal Care,Makeup,Concealer,11
+not mapped to an outfit slot,Personal Care,Skin,Mask and Peel,11
+not mapped to an outfit slot,Accessories,Accessories,Messenger Bag,10
+not mapped to an outfit slot,Apparel,Bottomwear,Tights,9
+not mapped to an outfit slot,Apparel,Innerwear,Shapewear,9
+not mapped to an outfit slot,Accessories,Gloves,Gloves,8
+not mapped to an outfit slot,Sporting Goods,Sports Equipment,Footballs,8
+not mapped to an outfit slot,Accessories,Headwear,Headband,7
+not mapped to an outfit slot,Accessories,Water Bottle,Water Bottle,7
+not mapped to an outfit slot,Personal Care,Skin Care,Face Moisturisers,7
+not mapped to an outfit slot,Accessories,Umbrellas,Umbrellas,6
+not mapped to an outfit slot,Personal Care,Bath and Body,Nail Essentials,6
+not mapped to an outfit slot,Personal Care,Skin Care,Eye Cream,6
+not mapped to an outfit slot,Personal Care,Bath and Body,Body Lotion,5
+not mapped to an outfit slot,Personal Care,Perfumes,Perfume and Body Mist,5
+not mapped to an outfit slot,Personal Care,Skin Care,Toner,5
+not mapped to an outfit slot,Accessories,Accessories,Water Bottle,4
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Robe,4
+not mapped to an outfit slot,Personal Care,Beauty Accessories,Beauty Accessory,4
+not mapped to an outfit slot,Personal Care,Lips,Lip Plumper,4
+not mapped to an outfit slot,Personal Care,Makeup,Makeup Remover,4
+not mapped to an outfit slot,Personal Care,Skin Care,Face Scrub and Exfoliator,4
+not mapped to an outfit slot,Sporting Goods,Wristbands,Wristbands,4
+not mapped to an outfit slot,Accessories,Bags,Tablet Sleeve,3
+not mapped to an outfit slot,Accessories,Bags,Trolley Bag,3
+not mapped to an outfit slot,Accessories,Headwear,Hat,3
+not mapped to an outfit slot,Accessories,Sports Accessories,Wristbands,3
+not mapped to an outfit slot,Apparel,Apparel Set,Swimwear,3
+not mapped to an outfit slot,Apparel,Loungewear and Nightwear,Lounge Tshirts,3
+not mapped to an outfit slot,Accessories,Accessories,Key chain,2
+not mapped to an outfit slot,Accessories,Bags,Wallets,2
+not mapped to an outfit slot,Accessories,Cufflinks,Ties and Cufflinks,2
+not mapped to an outfit slot,Apparel,Bottomwear,Rain Trousers,2
+not mapped to an outfit slot,Personal Care,Skin,Face Serum and Gel,2
+not mapped to an outfit slot,Accessories,Accessories,Hair Accessory,1
+not mapped to an outfit slot,Accessories,Bags,Travel Accessory,1
+not mapped to an outfit slot,Accessories,Perfumes,Perfume and Body Mist,1
+not mapped to an outfit slot,Accessories,Shoe Accessories,Shoe Laces,1
+not mapped to an outfit slot,Free Items,Free Gifts,Laptop Bag,1
+not mapped to an outfit slot,Free Items,Free Gifts,Wallets,1
+not mapped to an outfit slot,Free Items,Vouchers,Ipad,1
+not mapped to an outfit slot,Home,Home Furnishing,Cushion Covers,1
+not mapped to an outfit slot,Personal Care,Bath and Body,Body Wash and Scrub,1
+not mapped to an outfit slot,Personal Care,Skin,Body Lotion,1
+not mapped to an outfit slot,Personal Care,Skin,Face Scrub and Exfoliator,1
+not mapped to an outfit slot,Personal Care,Skin Care,Mask and Peel,1
+not mapped to an outfit slot,Personal Care,Skin Care,Mens Grooming Kit,1
+price missing or below 10,Accessories,Belts,Belts,9
+price missing or below 10,Personal Care,Fragrance,Perfume and Body Mist,3
+price missing or below 10,Apparel,Saree,Sarees,1

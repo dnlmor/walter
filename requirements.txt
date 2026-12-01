@@ -1,9 +1,14 @@
-pandas
-numpy
-torch
-transformers
-scikit-learn
-matplotlib
-Pillow
-jupyter
-streamlit
+# Python 3.14 (developed with 3.14.3 on macOS, Apple M1 Pro, MPS backend)
+# Versions are the ones installed in the project's .venv on 2026-12-01.
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+torch==2.15.0
+transformers==5.24.0
+pillow==13.0.0
+matplotlib==3.11.2
+jupyter==1.1.1
+streamlit==1.67.0
+pytest==9.2.0

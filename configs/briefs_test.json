@@ -1,0 +1,245 @@
+{
+  "status": "DRAFT - review before freezing",
+  "tiers_price_units": {
+    "Men": {
+      "low": 3000,
+      "medium": 5000,
+      "high": 9000
+    },
+    "Women": {
+      "low": 2500,
+      "medium": 4000,
+      "high": 7500
+    }
+  },
+  "briefs": [
+    {
+      "id": "T01",
+      "text": "Weekend errands and coffee, something comfortable and simple.",
+      "gender": "Men",
+      "budget_tier": "low",
+      "budget": 3000,
+      "occasion": "casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T02",
+      "text": "Relaxed outfit for a city weekend trip, clean and a bit stylish.",
+      "gender": "Men",
+      "budget_tier": "high",
+      "budget": 9000,
+      "occasion": "casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T03",
+      "text": "Gym outfit for weight training, nothing fancy.",
+      "gender": "Men",
+      "budget_tier": "low",
+      "budget": 3000,
+      "occasion": "sports",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T04",
+      "text": "Running outfit for evening jogs in the park, no white.",
+      "gender": "Men",
+      "budget_tier": "medium",
+      "budget": 5000,
+      "occasion": "sports",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [
+        "White"
+      ],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T05",
+      "text": "First week at a new office job, business formal.",
+      "gender": "Men",
+      "budget_tier": "medium",
+      "budget": 5000,
+      "occasion": "office",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T06",
+      "text": "Important client meeting, classic and sharp.",
+      "gender": "Men",
+      "budget_tier": "high",
+      "budget": 9000,
+      "occasion": "office",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T07",
+      "text": "Dinner date at a nice restaurant, smart but not a suit.",
+      "gender": "Men",
+      "budget_tier": "medium",
+      "budget": 5000,
+      "occasion": "smart_casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T08",
+      "text": "Family lunch on Sunday, neat but relaxed, no shorts.",
+      "gender": "Men",
+      "budget_tier": "low",
+      "budget": 3000,
+      "occasion": "smart_casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": [
+        "Shorts"
+      ]
+    },
+    {
+      "id": "T09",
+      "text": "Friend's birthday party at a bar on Saturday night.",
+      "gender": "Men",
+      "budget_tier": "high",
+      "budget": 9000,
+      "occasion": "party",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T10",
+      "text": "House party with friends, something a bit bold is fine.",
+      "gender": "Men",
+      "budget_tier": "medium",
+      "budget": 5000,
+      "occasion": "party",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T11",
+      "text": "Lecture day at university, comfy and casual.",
+      "gender": "Women",
+      "budget_tier": "low",
+      "budget": 2500,
+      "occasion": "casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T12",
+      "text": "Summer picnic in the park, a light dress.",
+      "gender": "Women",
+      "budget_tier": "medium",
+      "budget": 4000,
+      "occasion": "casual",
+      "template": "one_piece_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T13",
+      "text": "Yoga and pilates class.",
+      "gender": "Women",
+      "budget_tier": "medium",
+      "budget": 4000,
+      "occasion": "sports",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T14",
+      "text": "Morning run, nothing pink.",
+      "gender": "Women",
+      "budget_tier": "low",
+      "budget": 2500,
+      "occasion": "sports",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [
+        "Pink"
+      ],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T15",
+      "text": "Job interview at a consulting firm, formal and polished.",
+      "gender": "Women",
+      "budget_tier": "high",
+      "budget": 7500,
+      "occasion": "office",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T16",
+      "text": "Regular office day, smart and comfortable, no heels.",
+      "gender": "Women",
+      "budget_tier": "medium",
+      "budget": 4000,
+      "occasion": "office",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": [
+        "Heels"
+      ]
+    },
+    {
+      "id": "T17",
+      "text": "Dinner with my partner's parents, elegant but not overdressed.",
+      "gender": "Women",
+      "budget_tier": "high",
+      "budget": 7500,
+      "occasion": "smart_casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T18",
+      "text": "Art gallery visit with friends on a Saturday afternoon.",
+      "gender": "Women",
+      "budget_tier": "low",
+      "budget": 2500,
+      "occasion": "smart_casual",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T19",
+      "text": "Night out dancing, I want a dress.",
+      "gender": "Women",
+      "budget_tier": "medium",
+      "budget": 4000,
+      "occasion": "party",
+      "template": "one_piece_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    },
+    {
+      "id": "T20",
+      "text": "Rooftop cocktail party in summer.",
+      "gender": "Women",
+      "budget_tier": "high",
+      "budget": 7500,
+      "occasion": "party",
+      "template": "top_bottom_shoes",
+      "exclude_colours": [],
+      "exclude_article_types": []
+    }
+  ]
+}
