@@ -1,4 +1,6 @@
-"""Explicit compatibility rules (increment 2: colour).
+"""Explicit compatibility rules (increment 2: colour and formality).
+
+COLOUR
 
 The colour rule turns the catalogue's baseColour into a family plus a neutral flag
 (configs/colour_families.json) and scores a PAIR of items:
@@ -11,8 +13,19 @@ The colour rule turns the catalogue's baseColour into a family plus a neutral fl
 The order matters: "unknown" is checked first, so a missing colour can never get the neutral
 score just because the other item is neutral.
 
-These are hand-written styling heuristics, not learned probabilities. They are tested for
-consistency here; whether they help is measured only by the blind ratings of notebook 05.
+FORMALITY (configs/formality.json)
+Each product gets a level from 1 (sporty) to 4 (formal):
+    initial level = the level of its `usage`, or its article type's default level when usage is
+                    Ethnic, Travel or missing
+    final level   = the initial level, raised to the article type's minimum and lowered to its
+                    maximum (for example Heels at least 2, Flip Flops at most 2)
+Both levels and the provenance (which rule set them) are kept, for error analysis.
+An outfit scores 1 - (highest level - lowest level) / (max_level - min_level): it measures the
+spread of formality inside the outfit, NOT whether the outfit suits the brief's occasion
+(that is the context score of increment 3).
+
+All of these are hand-written styling heuristics, not learned probabilities. They are tested
+for consistency here; whether they help is measured only by the blind ratings of notebook 05.
 """
 import json
 import math
@@ -22,7 +35,9 @@ from pathlib import Path
 
 import pandas as pd
 
-COLOUR_CONFIG = Path(__file__).resolve().parents[2] / "configs" / "colour_families.json"
+CONFIGS = Path(__file__).resolve().parents[2] / "configs"
+COLOUR_CONFIG = CONFIGS / "colour_families.json"
+FORMALITY_CONFIG = CONFIGS / "formality.json"
 SCORE_KEYS = ("unknown", "neutral", "same_family", "different_family")
 
 
@@ -127,3 +142,86 @@ class ColourRules:
             columns=[str(x) if x is not None else "(missing)" for x in labels],
         )
         return table
+
+
+class FormalityRules:
+    def __init__(self, config):
+        self.min_level, self.max_level = int(config["min_level"]), int(config["max_level"])
+        if self.max_level <= self.min_level:
+            raise ValueError("max_level must be above min_level")
+        valid = range(self.min_level, self.max_level + 1)
+
+        self.usage_levels = {k: int(v) for k, v in config["usage_levels"].items()}
+        self.usage_default = set(config["usage_use_article_default"])
+        self.defaults = {k: int(v) for k, v in config["article_defaults"].items()}
+        self.article_min = {k: int(v) for k, v in config.get("article_min", {}).items()}
+        self.article_max = {k: int(v) for k, v in config.get("article_max", {}).items()}
+
+        overlap = set(self.usage_levels) & self.usage_default
+        if overlap:
+            raise ValueError(f"usage values both mapped and sent to the default: {sorted(overlap)}")
+        for name, table in [("usage_levels", self.usage_levels), ("article_defaults", self.defaults),
+                            ("article_min", self.article_min), ("article_max", self.article_max)]:
+            bad = {k: v for k, v in table.items() if v not in valid}
+            if bad:
+                raise ValueError(f"{name}: levels outside {self.min_level}-{self.max_level}: {bad}")
+        for limits in (self.article_min, self.article_max):
+            unknown = set(limits) - set(self.defaults)
+            if unknown:
+                raise ValueError(f"limits for article types without a default: {sorted(unknown)}")
+        for article in set(self.article_min) & set(self.article_max):
+            if self.article_min[article] > self.article_max[article]:
+                raise ValueError(f"{article}: minimum above maximum")
+        for article, level in self.defaults.items():
+            if self._clip(article, level) != level:
+                raise ValueError(f"{article}: its default level breaks its own min/max limit")
+
+    @classmethod
+    def from_json(cls, path=FORMALITY_CONFIG):
+        with open(Path(path), encoding="utf-8") as f:
+            return cls(json.load(f, object_pairs_hook=_reject_duplicate_keys))
+
+    def _clip(self, article, level):
+        level = max(level, self.article_min.get(article, level))
+        return min(level, self.article_max.get(article, level))
+
+    def level(self, article_type, usage):
+        """Return (initial level, source, final level, constraint) for one product.
+
+        source is "usage" or "article_default"; constraint is None, "min" or "max".
+        Unknown article types and unexpected usage values raise a KeyError (never a silent guess).
+        """
+        if article_type not in self.defaults:
+            raise KeyError(f"article type {article_type!r} has no default formality level")
+        if _is_missing(usage) or usage in self.usage_default:
+            initial, source = self.defaults[article_type], "article_default"
+        elif usage in self.usage_levels:
+            initial, source = self.usage_levels[usage], "usage"
+        else:
+            raise KeyError(f"usage value {usage!r} is not in the formality config")
+        final = self._clip(article_type, initial)
+        constraint = None if final == initial else ("min" if final > initial else "max")
+        return initial, source, final, constraint
+
+    def annotate(self, catalogue):
+        """Return a DataFrame (same index as the catalogue) with formality_initial,
+        formality_source, formality_final and formality_constraint.
+
+        Every article type of the rows passed in must have a default level; if not, a ValueError
+        lists the missing ones. Pass only the slots you use (e.g. drop "ethnic_deferred").
+        """
+        missing = sorted(set(catalogue["articleType"].dropna()) - set(self.defaults))
+        if missing or catalogue["articleType"].isna().any():
+            raise ValueError(f"article types without a formality default: {missing}")
+        rows = [self.level(a, u) for a, u in zip(catalogue["articleType"], catalogue["usage"])]
+        out = pd.DataFrame(rows, index=catalogue.index,
+                           columns=["formality_initial", "formality_source",
+                                    "formality_final", "formality_constraint"])
+        return out
+
+    def outfit_score(self, levels):
+        """1 - (highest - lowest) / (max_level - min_level); NaN for fewer than 2 items."""
+        levels = list(levels)
+        if len(levels) < 2:
+            return float("nan")
+        return 1 - (max(levels) - min(levels)) / (self.max_level - self.min_level)

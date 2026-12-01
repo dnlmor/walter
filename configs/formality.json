@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "description": "Formality levels (increment 2, approved 2026-12-01). 1 = sporty, 2 = casual, 3 = smart, 4 = formal. Hand-written heuristics, not learned; only the blind ratings of notebook 05 test them.",
+  "levels": {
+    "1": "sporty",
+    "2": "casual",
+    "3": "smart",
+    "4": "formal"
+  },
+  "min_level": 1,
+  "max_level": 4,
+  "usage_levels": {
+    "Sports": 1,
+    "Casual": 2,
+    "Smart Casual": 3,
+    "Party": 3,
+    "Formal": 4
+  },
+  "usage_use_article_default": [
+    "Ethnic",
+    "Travel"
+  ],
+  "article_defaults": {
+    "Tshirts": 2,
+    "Shirts": 3,
+    "Tops": 2,
+    "Tunics": 2,
+    "Jeans": 2,
+    "Trousers": 3,
+    "Shorts": 2,
+    "Track Pants": 1,
+    "Leggings": 2,
+    "Capris": 2,
+    "Skirts": 2,
+    "Jeggings": 2,
+    "Dresses": 2,
+    "Jumpsuit": 2,
+    "Sweatshirts": 2,
+    "Sweaters": 2,
+    "Jackets": 2,
+    "Rain Jacket": 2,
+    "Waistcoat": 3,
+    "Blazers": 4,
+    "Shrug": 2,
+    "Casual Shoes": 2,
+    "Sports Shoes": 1,
+    "Heels": 3,
+    "Flip Flops": 1,
+    "Sandals": 2,
+    "Formal Shoes": 4,
+    "Flats": 2,
+    "Sports Sandals": 1,
+    "Watches": 2,
+    "Handbags": 2,
+    "Sunglasses": 2,
+    "Belts": 2,
+    "Backpacks": 2,
+    "Clutches": 3,
+    "Caps": 2,
+    "Ties": 4,
+    "Scarves": 2
+  },
+  "article_max": {
+    "Flip Flops": 2,
+    "Shorts": 2,
+    "Sports Shoes": 2,
+    "Track Pants": 2,
+    "Sports Sandals": 2
+  },
+  "article_min": {
+    "Formal Shoes": 3,
+    "Blazers": 3,
+    "Heels": 2
+  },
+  "rule_order": "initial level = usage level, or the article-type default when usage is Ethnic, Travel or missing; final level = initial level raised to article_min and lowered to article_max"
+}
