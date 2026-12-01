@@ -62,12 +62,18 @@ Outerwear and accessories are out of the evaluation (scope and rating time). The
 ### Candidate pool, R0 and ties (increment 4, approved 2026-12-01)
 - **What H1 compares:** ranking strategies over a shared, randomly sampled pool of feasible outfits. It does NOT show which configuration finds the best possible outfit in the whole catalogue.
 - **Shared pool:** for each brief, 5,000 distinct feasible outfits drawn uniformly at random (hard filters + budget + template only; no score, no embedding), seed derived from the brief id (`src/recommendation/outfits.py`, base seed 20261201). The sampler raises an error rather than return fewer than 5,000. All configurations rank exactly this pool.
-- **R0:** 5 outfits drawn uniformly from the same pool (seeded per brief), same 5-outfit output as the other configurations.
+- **R0:** a random order of the same pool (seeded per brief, no score), followed by the same final selection as every other configuration (see below). *Changed 2026-12-01 in increment 5, see change log; previously 5 outfits drawn at random without the selection rule.*
 - **Ties:** scores are compared after rounding to 9 decimals; ties are ordered by a random permutation drawn once per brief (`tiebreak` column) and shared by every configuration. No other score is used to break a tie.
 - **P model:** loaded only for MV+P (`src/compatibility/pair_scorer.py`).
 - **Pool diagnostics (counts only, no score computed for any test brief):** all 28 briefs reach 5,000 distinct outfits with 0 duplicates. Feasible products covered: tops 42-80%, bottoms 69-100%, shoes 40-83%. One product can appear up to 40 times (bottoms, low-budget women's briefs) and one dress up to 33 times, so the one-product-per-name and diversity rules of increment 5 are needed. Median budget use is 0.88 for low budgets and 0.53-0.82 otherwise, because a uniform sample contains more outfits close to the budget.
 - **Seed stability (dev briefs only, second base seed):** M's top-5 raw component means were identical under both seeds on all 8 dev briefs; the number of outfits tied with M's 5th best barely changed (e.g. D01: 1,245 vs 1,236 of 5,000).
 - **Known limitation, recorded before rating:** for casual briefs, 1,200-1,800 of the 5,000 outfits tie with M's 5th best, so M's top 5 is largely decided by the random tie-break. This is a property of metadata-based ranking, not a software defect.
+
+### Final selection (increment 5, approved 2026-12-01)
+- Applied identically to R0, M, V, MV and MV+P (`ranking.select_top_k`): walk the configuration's order best first; keep an outfit only if none of its product names (trimmed, lower-case; a missing, empty or whitespace-only name falls back to the product id) was already used by a kept outfit, and no name repeats inside it; stop at 5. Candidates are only skipped, never reordered; no score is read.
+- If the pool runs out, the list is returned shorter than 5 (never filled by relaxing the rule); missing positions count as 0 for Precision@5. The number of outfits kept and the number of candidates examined are reported per configuration and brief.
+- Dev-brief check (M's order, before the rule existed): M's top 5 repeated a product in 4 of 8 dev briefs; with the rule, 5 outfits were found within the first 5 to 16 candidates.
+- Visual diversity is **measured, not enforced**: mean cosine distance between the 5 outfits (each outfit = normalised mean of its items' CLIP image embeddings, `metrics.mean_outfit_distance`), same metric and embedding space for every configuration. It is reported as a description of the lists, not as a quality score: a larger distance is not automatically better. Image-based diversification (e.g. MMR) is not used because it would bring image information into M.
 
 ## 5. Rating
 - **Scale**, per outfit, for its brief:
@@ -109,3 +115,4 @@ One rater, who also designed the rules; 20 test briefs (intervals will be wide; 
 - 2026-12-01: NDCG ideal list, missing positions and undefined-NDCG rule made explicit; evaluation code written and tested (still before any outfit exists).
 - 2026-12-01: scoring details of increment 3 added (definitions of M, V, P, MV, MV+P, percentile convention, slot pools, label-disagreement numbers). No outfit generated yet.
 - 2026-12-01: increment 4 added (shared 5,000-outfit pool, R0, seeded tie-breaking, pool diagnostics, seed-stability check on dev briefs). No score computed for any test brief.
+- 2026-12-01: increment 5 added (final selection: one product name per result list, for all configurations). R0 changed from "5 random outfits without the rule" to "random order + the same selection", so that every configuration has identical post-processing and R0 cannot repeat a product. Visual diversity measured, not enforced. No score computed for any test brief.

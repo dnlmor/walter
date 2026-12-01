@@ -77,10 +77,13 @@ def sample_candidate_pool(catalogue, brief, n=POOL_SIZE, base_seed=BASE_SEED, ma
     return pool
 
 
-def random_baseline(pool, brief_id, k=5, base_seed=BASE_SEED):
-    """R0: k outfits drawn uniformly from the shared pool (seeded per brief). Returns pool indices."""
+def r0_order(pool, brief_id, base_seed=BASE_SEED):
+    """R0: a random order of the whole pool (seeded per brief), using no score.
+
+    It goes through the same final selection (ranking.select_top_k) as every other configuration.
+    """
     rng = np.random.default_rng(brief_seed(brief_id, base_seed, "R0"))
-    return list(rng.choice(pool.index.to_numpy(), size=k, replace=False))
+    return list(rng.permutation(pool.index.to_numpy()))
 
 
 def pool_report(pool, catalogue, brief):

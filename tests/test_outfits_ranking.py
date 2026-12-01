@@ -12,8 +12,7 @@ from sklearn.preprocessing import StandardScaler
 from src.compatibility.pair_scorer import NEUTRAL_MODEL, PairScorer, pair_features
 from src.recommendation import outfits as outfits_module
 from src.recommendation.briefs import Brief
-from src.recommendation.outfits import (brief_seed, pool_report, random_baseline,
-                                        sample_candidate_pool)
+from src.recommendation.outfits import brief_seed, pool_report, r0_order, sample_candidate_pool
 from src.recommendation.ranking import order_by_score, tied_with_kth
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,12 +79,13 @@ def test_the_sampler_uses_no_score_and_no_embedding():
         assert f"import {forbidden}" not in source and f"{forbidden} import" not in source
 
 
-def test_r0_is_reproducible_and_draws_from_the_pool():
+def test_r0_order_is_a_reproducible_permutation_of_the_pool():
     cat = toy_catalogue()
     pool = sample_candidate_pool(cat, Brief("Men", budget=900, brief_id="A"), n=20)
-    picks = random_baseline(pool, "A", k=5)
-    assert picks == random_baseline(pool, "A", k=5)
-    assert len(set(picks)) == 5 and set(picks) <= set(pool.index)
+    order = r0_order(pool, "A")
+    assert order == r0_order(pool, "A")
+    assert sorted(order) == sorted(pool.index) and order != list(pool.index)
+    assert order != r0_order(pool, "B")
 
 
 def test_pool_report():
