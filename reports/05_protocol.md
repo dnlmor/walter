@@ -45,6 +45,20 @@ Outerwear and accessories are out of the evaluation (scope and rating time). The
 - The same post-processing applies to M, V, MV and MV+P: one product per name, and the diversity rule of `ranking.py`.
 - The high-weight pair-scorer configuration (old "C") is computed for diversity diagnostics only and is **not rated**.
 
+### Scoring details (increment 3, approved 2026-12-01)
+- Settings in `configs/scoring.json`; code in `src/recommendation/scoring.py` (tested without PyTorch).
+- **M** = 0.5 occasion fit + 0.25 colour + 0.25 formality spread (each a percentile among the brief's candidate outfits).
+  - Occasion fit per item: 1.0 if the `usage` label OR the `Occasion` attribute explicitly matches the brief's occasion (documented OR rule); otherwise 1 - |formality level - target| / 3. Targets: sports 1, casual 2, smart_casual 3, party 3, office 4. The match source (usage / Occasion attribute / both / formality distance) is kept per item.
+  - Label disagreement, measured before any outfit exists: 6,768 template-slot products have both labels mapped; 444 (6.6%) map to different occasions (e.g. usage Sports + Occasion Casual 156; usage Formal + Occasion Casual 85; usage Casual + Occasion Party 71). Reported, not silently resolved.
+  - Explicit-label coverage among template-slot products: casual 77.4%, sports 15.2%, office 8.1%, smart_casual 0.4%, party 0.4%.
+- **V** = mean over slots of the item's CLIP image percentile. The percentile of an item is computed within its slot's **feasible pool** (hard filters + budget pruning, `filters.feasible_pools`), identical for every configuration. Query = normalised mean of the normalised occasion-prompt embeddings, weighted 0.5 / 0.5 with the normalised brief-text embedding, normalised again. No product metadata enters V; no item-to-item visual similarity is used.
+- **P** (MV+P only) = the neutral-text Polyvore pair scorer from notebook 04 (`pair_scorer_polyvore_neutral.joblib`: standardisation + logistic regression, C = 0.001, trained on Polyvore training outfits with same-category fake pairs). Input: the neutral FPI name embeddings (`fpi_text_embeddings_neutral.npy`) of two items; features = element-wise product and absolute difference; output = the model's decision value for that PAIR. Outfit value = mean over the template's fixed pairs (top-bottom, top-shoes, bottom-shoes; or one_piece-shoes), then a percentile among the candidates. P uses name text, so MV+P answers the pair-scorer question, not H1.
+- **MV** = 0.5 percentile(M) + 0.5 percentile(V); **MV+P** = 0.9 percentile(MV) + 0.1 percentile(P).
+- Percentile convention: higher = better; equal raw scores share their average rank; one candidate or all tied = 0.5.
+- With one product per slot in both templates, "mean over slots" equals "mean over items"; the code averages per slot so that a later template with several items in a slot does not overweight that slot.
+- Budget use (outfit price / budget) is a diagnostic only; price is not scored.
+- Every weight change after the dev briefs is logged with old value, new value, reason and dev results.
+
 ## 5. Rating
 - **Scale**, per outfit, for its brief:
   - **2** = acceptable as is for this brief: the occasion fits, nothing clashes, formality is consistent
@@ -83,3 +97,4 @@ One rater, who also designed the rules; 20 test briefs (intervals will be wide; 
 ## Change log
 - 2026-12-01: first draft.
 - 2026-12-01: NDCG ideal list, missing positions and undefined-NDCG rule made explicit; evaluation code written and tested (still before any outfit exists).
+- 2026-12-01: scoring details of increment 3 added (definitions of M, V, P, MV, MV+P, percentile convention, slot pools, label-disagreement numbers). No outfit generated yet.

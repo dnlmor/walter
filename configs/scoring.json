@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "description": "Scoring configuration (increment 3, approved 2026-12-01). Weights are starting values; they may change only after the development briefs, with every change (old value, new value, reason, dev results) written in reports/05_protocol.md, and are frozen before the test briefs.",
+  "formality_scale": {
+    "min": 1,
+    "max": 4
+  },
+  "occasions": {
+    "sports": {
+      "target_formality": 1,
+      "usage_labels": [
+        "Sports"
+      ],
+      "occasion_labels": [
+        "Sports"
+      ],
+      "prompts": [
+        "a photo of sportswear for the gym",
+        "a photo of athletic clothing for running and training",
+        "a photo of sports clothes"
+      ]
+    },
+    "casual": {
+      "target_formality": 2,
+      "usage_labels": [
+        "Casual"
+      ],
+      "occasion_labels": [
+        "Casual",
+        "Everyday",
+        "Daily"
+      ],
+      "prompts": [
+        "a photo of casual everyday clothes",
+        "a photo of relaxed weekend clothing",
+        "a photo of casual wear"
+      ]
+    },
+    "smart_casual": {
+      "target_formality": 3,
+      "usage_labels": [
+        "Smart Casual"
+      ],
+      "occasion_labels": [
+        "Smart Casual",
+        "Semiformal"
+      ],
+      "prompts": [
+        "a photo of smart casual clothes",
+        "a photo of a neat outfit for a dinner or a date",
+        "a photo of smart casual wear"
+      ]
+    },
+    "party": {
+      "target_formality": 3,
+      "usage_labels": [
+        "Party"
+      ],
+      "occasion_labels": [
+        "Party",
+        "Evening"
+      ],
+      "prompts": [
+        "a photo of party clothes for a night out",
+        "a photo of stylish evening wear",
+        "a photo of clothes for a party"
+      ]
+    },
+    "office": {
+      "target_formality": 4,
+      "usage_labels": [
+        "Formal"
+      ],
+      "occasion_labels": [
+        "Formal",
+        "Work"
+      ],
+      "prompts": [
+        "a photo of formal office clothes",
+        "a photo of business attire for work",
+        "a photo of formal wear"
+      ]
+    }
+  },
+  "query": {
+    "prompt_weight": 0.5,
+    "brief_text_weight": 0.5,
+    "rule": "each text embedding is normalised; the prompt embeddings are averaged and normalised; the weighted sum of the prompt average and the brief-text embedding is normalised again"
+  },
+  "weights": {
+    "M": {
+      "occasion": 0.5,
+      "colour": 0.25,
+      "formality": 0.25
+    },
+    "V": {
+      "image": 1.0
+    },
+    "MV": {
+      "M": 0.5,
+      "V": 0.5
+    },
+    "MV+P": {
+      "MV": 0.9,
+      "P": 0.1
+    }
+  },
+  "pair_scorer": {
+    "model_file": "data/processed/pair_scorer_polyvore_neutral.joblib",
+    "embeddings": "neutral",
+    "template_pairs": {
+      "top_bottom_shoes": [
+        [
+          "top",
+          "bottom"
+        ],
+        [
+          "top",
+          "shoes"
+        ],
+        [
+          "bottom",
+          "shoes"
+        ]
+      ],
+      "one_piece_shoes": [
+        [
+          "one_piece",
+          "shoes"
+        ]
+      ]
+    }
+  }
+}
