@@ -75,6 +75,13 @@ Outerwear and accessories are out of the evaluation (scope and rating time). The
 - Dev-brief check (M's order, before the rule existed): M's top 5 repeated a product in 4 of 8 dev briefs; with the rule, 5 outfits were found within the first 5 to 16 candidates.
 - Visual diversity is **measured, not enforced**: mean cosine distance between the 5 outfits (each outfit = normalised mean of its items' CLIP image embeddings, `metrics.mean_outfit_distance`), same metric and embedding space for every configuration. It is reported as a description of the lists, not as a quality score: a larger distance is not automatically better. Image-based diversification (e.g. MMR) is not used because it would bring image information into M.
 
+### Occasion check of the image signal (notebook 05, section 1), fixed before running
+- Question: does CLIP, with exactly V's occasion prompts (prompt part of the query, no brief text), recognise a product's occasion from its photo?
+- Ground truth: `usage` mapped to the 5 occasions; products whose `Occasion` attribute maps to a different occasion are excluded (444). Outfit slots only (top, bottom, shoes, one_piece). Usable: 21,858 products; natural distribution casual 16,909, sports 3,230, office 1,666, smart_casual 32, party 21.
+- Sample: up to 1,000 per occasion, round-robin over slots, seed 20261201; smart_casual (32) and party (21) used entirely, so their F1 and AUC are very uncertain.
+- Metrics: accuracy and macro-F1 with 95% bootstrap intervals (1,000 resamples over products), next to the majority-class baseline on the same sample; confusion matrix; one-vs-rest AUC per occasion from the continuous similarities; accuracy per slot.
+- **Decision rule:** the occasion signal is called *usable* if the lower bound of CLIP's macro-F1 interval is above the majority baseline's macro-F1 AND every occasion's AUC is above 0.5. Otherwise V stays in the experiment (H1 needs it) and its weakness is reported. This check does not change any weight.
+
 ## 5. Rating
 - **Scale**, per outfit, for its brief:
   - **2** = acceptable as is for this brief: the occasion fits, nothing clashes, formality is consistent
@@ -116,3 +123,4 @@ One rater, who also designed the rules; 20 test briefs (intervals will be wide; 
 - 2026-12-01: scoring details of increment 3 added (definitions of M, V, P, MV, MV+P, percentile convention, slot pools, label-disagreement numbers). No outfit generated yet.
 - 2026-12-01: increment 4 added (shared 5,000-outfit pool, R0, seeded tie-breaking, pool diagnostics, seed-stability check on dev briefs). No score computed for any test brief.
 - 2026-12-01: increment 5 added (final selection: one product name per result list, for all configurations). R0 changed from "5 random outfits without the rule" to "random order + the same selection", so that every configuration has identical post-processing and R0 cannot repeat a product. Visual diversity measured, not enforced. No score computed for any test brief.
+- 2026-12-01: occasion-check design and decision rule written before running it.
