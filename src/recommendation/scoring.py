@@ -51,6 +51,9 @@ def validate_scoring_config(config):
             raise ValueError(f"{name}: target formality outside {lo}-{hi}")
         if not occ["prompts"]:
             raise ValueError(f"{name}: at least one prompt is needed")
+        excluded = occ.get("excluded_article_types", [])
+        if not isinstance(excluded, list) or not all(isinstance(a, str) for a in excluded):
+            raise ValueError(f"{name}: excluded_article_types must be a list of article types")
     for name, parts in config["weights"].items():
         if any(w < 0 for w in parts.values()) or not np.isclose(sum(parts.values()), 1.0):
             raise ValueError(f"weights of {name} must be non-negative and sum to 1")
@@ -87,11 +90,15 @@ def percentile(scores):
 def occasion_fit(items, occasion, config):
     """Occasion fit of each product for one occasion.
 
-    items: DataFrame with columns usage, attr_occasion, formality_final.
-    Rule (documented OR): 1.0 if the usage label OR the Occasion attribute explicitly matches the
-    occasion; otherwise 1 - |formality_final - target| / (max - min).
-    Returns a DataFrame (same index) with fit, match_source ("usage", "occasion_attr", "both" or
-    "formality_distance") and labels_disagree (both labels mapped, to DIFFERENT occasions).
+    items: DataFrame with columns articleType, usage, attr_occasion, formality_final.
+    Rules, in this order:
+    1. restriction: if the article type is in the occasion's excluded_article_types -> 0.0
+       (e.g. flip flops for office, smart casual, party), whatever the labels say;
+    2. documented OR rule: 1.0 if the usage label OR the Occasion attribute explicitly matches;
+    3. otherwise 1 - |formality_final - target| / (max - min).
+    Returns a DataFrame (same index) with fit, match_source ("occasion_restriction", "usage",
+    "occasion_attr", "both" or "formality_distance") and labels_disagree (both labels mapped, to
+    DIFFERENT occasions).
     """
     occ = config["occasions"][occasion]
     lo, hi = config["formality_scale"]["min"], config["formality_scale"]["max"]
@@ -103,9 +110,10 @@ def occasion_fit(items, occasion, config):
     disagree = usage_occ.notna() & attr_occ.notna() & (usage_occ != attr_occ)
 
     distance_fit = 1 - (items["formality_final"].astype(float) - occ["target_formality"]).abs() / (hi - lo)
-    fit = distance_fit.where(~(usage_match | attr_match), 1.0)
-    source = np.select([usage_match & attr_match, usage_match, attr_match],
-                       ["both", "usage", "occasion_attr"], default="formality_distance")
+    restricted = items["articleType"].isin(occ.get("excluded_article_types", []))
+    fit = distance_fit.where(~(usage_match | attr_match), 1.0).where(~restricted, 0.0)
+    source = np.select([restricted, usage_match & attr_match, usage_match, attr_match],
+                       ["occasion_restriction", "both", "usage", "occasion_attr"], default="formality_distance")
     return pd.DataFrame({"fit": fit, "match_source": source, "labels_disagree": disagree}, index=items.index)
 
 
@@ -116,7 +124,7 @@ def _label_to_occasion(config, key):
 def metadata_components(outfits, items, occasion, config, colour_rules, formality_rules):
     """occasion, colour and formality components for each outfit.
 
-    items: metadata ONLY (columns baseColour, usage, attr_occasion, formality_final), indexed by
+    items: metadata ONLY (columns articleType, baseColour, usage, attr_occasion, formality_final), indexed by
     catalogue row. No embedding is passed in, so M cannot use image information.
     """
     fit = occasion_fit(items, occasion, config)["fit"]

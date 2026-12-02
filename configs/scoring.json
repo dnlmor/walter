@@ -18,7 +18,8 @@
         "a photo of sportswear for the gym",
         "a photo of athletic clothing for running and training",
         "a photo of sports clothes"
-      ]
+      ],
+      "excluded_article_types": []
     },
     "casual": {
       "target_formality": 2,
@@ -34,7 +35,8 @@
         "a photo of casual everyday clothes",
         "a photo of relaxed weekend clothing",
         "a photo of casual wear"
-      ]
+      ],
+      "excluded_article_types": []
     },
     "smart_casual": {
       "target_formality": 3,
@@ -49,6 +51,9 @@
         "a photo of smart casual clothes",
         "a photo of a neat outfit for a dinner or a date",
         "a photo of smart casual wear"
+      ],
+      "excluded_article_types": [
+        "Flip Flops"
       ]
     },
     "party": {
@@ -64,6 +69,9 @@
         "a photo of party clothes for a night out",
         "a photo of stylish evening wear",
         "a photo of clothes for a party"
+      ],
+      "excluded_article_types": [
+        "Flip Flops"
       ]
     },
     "office": {
@@ -79,6 +87,9 @@
         "a photo of formal office clothes",
         "a photo of business attire for work",
         "a photo of formal wear"
+      ],
+      "excluded_article_types": [
+        "Flip Flops"
       ]
     }
   },
@@ -130,5 +141,6 @@
         ]
       ]
     }
-  }
+  },
+  "occasion_restriction_rule": "an item whose articleType is in the occasion's excluded_article_types gets occasion fit 0, whatever its labels (added 2026-12-02 after the dev review: flip flops in office, smart casual and party outfits)"
 }

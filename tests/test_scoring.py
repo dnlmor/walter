@@ -53,8 +53,9 @@ def test_percentile_refuses_nan():
 
 # ---------- occasion fit ----------
 
-def items_frame(rows):
-    return pd.DataFrame(rows, columns=["usage", "attr_occasion", "formality_final"])
+def items_frame(rows, article="Tshirts"):
+    frame = pd.DataFrame(rows, columns=["usage", "attr_occasion", "formality_final"])
+    return frame.assign(articleType=article)
 
 
 def test_explicit_labels_give_one_and_record_their_source(cfg):
@@ -78,6 +79,37 @@ def test_missing_or_unknown_labels_fall_back_to_formality(cfg):
     assert not out["labels_disagree"].any()
 
 
+@pytest.mark.parametrize("occasion", ["office", "smart_casual", "party"])
+def test_flip_flops_get_zero_for_restricted_occasions_whatever_the_labels(cfg, occasion):
+    items = pd.DataFrame({"articleType": ["Flip Flops", "Flip Flops", "Casual Shoes"],
+                          "usage": ["Casual", "Party", "Casual"], "attr_occasion": [None, "Party", None],
+                          "formality_final": [2, 3, 2]})
+    out = occasion_fit(items, occasion, cfg)
+    assert out["fit"].iloc[0] == 0.0 and out["fit"].iloc[1] == 0.0      # even a Party label loses
+    assert out["match_source"].iloc[:2].tolist() == ["occasion_restriction"] * 2
+    assert out["fit"].iloc[2] > 0 and out["match_source"].iloc[2] != "occasion_restriction"
+
+
+@pytest.mark.parametrize("occasion", ["casual", "sports"])
+def test_flip_flops_are_not_restricted_for_other_occasions(cfg, occasion):
+    items = pd.DataFrame({"articleType": ["Flip Flops"], "usage": ["Casual"], "attr_occasion": [None],
+                          "formality_final": [2]})
+    out = occasion_fit(items, occasion, cfg)
+    assert out["fit"].iloc[0] > 0 and out["match_source"].iloc[0] != "occasion_restriction"
+
+
+def test_only_flip_flops_are_restricted(cfg):
+    for occ in cfg["occasions"].values():
+        assert set(occ["excluded_article_types"]) <= {"Flip Flops"}
+
+
+def test_restriction_list_must_be_a_list(cfg):
+    broken = copy.deepcopy(cfg)
+    broken["occasions"]["office"]["excluded_article_types"] = "Flip Flops"
+    with pytest.raises(ValueError):
+        validate_scoring_config(broken)
+
+
 @pytest.mark.parametrize("occasion, target", [("sports", 1), ("casual", 2), ("smart_casual", 3), ("party", 3), ("office", 4)])
 def test_targets_match_the_approved_table(cfg, occasion, target):
     assert cfg["occasions"][occasion]["target_formality"] == target
@@ -88,6 +120,7 @@ def test_targets_match_the_approved_table(cfg, occasion, target):
 @pytest.fixture
 def toy():
     items = pd.DataFrame({
+        "articleType": ["Casual Shoes", "Tshirts", "Jeans", "Shirts", "Trousers", "Flip Flops"],
         "baseColour": ["Black", "Red", "Green", "Blue", "Navy Blue", "Multi"],
         "usage": ["Casual", "Casual", "Sports", "Formal", "Formal", "Casual"],
         "attr_occasion": [None] * 6,

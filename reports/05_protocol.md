@@ -82,6 +82,18 @@ Outerwear and accessories are out of the evaluation (scope and rating time). The
 - Metrics: accuracy and macro-F1 with 95% bootstrap intervals (1,000 resamples over products), next to the majority-class baseline on the same sample; confusion matrix; one-vs-rest AUC per occasion from the continuous similarities; accuracy per slot.
 - **Decision rule:** the occasion signal is called *usable* if the lower bound of CLIP's macro-F1 interval is above the majority baseline's macro-F1 AND every occasion's AUC is above 0.5. Otherwise V stays in the experiment (H1 needs it) and its weakness is reported. This check does not change any weight.
 
+### Development change: flip-flop occasion restriction (2026-12-02)
+- **Observed on the dev briefs (before the change):** flip flops made up 52% of the shoes in all final lists of D07 (men's party, budget 3,000) and 36% for D04 (women's office, budget 2,500), including flip flops next to formal trousers or a formal top. Two causes: (1) the uniform pool contains many more outfits with cheap items when the budget is tight (D07: flip flops 18% of feasible shoes, 59% of pool shoes; D04: 15% -> 31%); (2) flip flops are labelled Casual, so formality and occasion fit could not tell them apart from other casual shoes.
+- **Change (approved by Daniel):** `configs/scoring.json` gives each occasion an `excluded_article_types` list; Flip Flops are listed for office, smart_casual and party (empty for casual and sports). An excluded item gets occasion fit 0 (match source `occasion_restriction`), whatever its labels; the outfit's occasion fit is still the mean over items. It is a penalty, not a hard filter. Applies to M, MV and MV+P; V and R0 are unchanged. Old value: no restriction. No other footwear is restricted (no evidence yet).
+- **Dev results after the change:** flip flops in the final lists of office, smart casual and party dev briefs went from 9 to 1 (M), 7 to 1 (MV), 1 to 0 (MV+P); V and R0 unchanged by construction. Casual and sports dev briefs: identical lists before and after. Mean formality spread of the top 5 in the restricted briefs: M 0.87 -> 0.92, MV 0.67 -> 0.73, MV+P 0.84 -> 0.89. D04 still has one flip-flop outfit in M and in MV (two Formal-labelled items outweigh the penalty), as expected for a penalty. Before/after tables: `reports/05_dev_summary_before_flipflop_rule.csv`, `reports/05_dev_summary.csv`.
+- **Not changed on purpose:** pool sampling (the low-budget bias is documented, not corrected, to keep the pool uniform), CLIP prompts, P, weights.
+
+### Known limitations recorded during the dev review (2026-12-02)
+- Low-budget pools over-represent cheap items (numbers above); identical for all configurations, so the comparison stays fair, but the pool is less representative for low budgets.
+- Some product photos do not show the product (e.g. a "grey V-neck T-shirt" shown as a checked dress, a men's flip flop shown as a woman in a shirt). V sees only the photo. The frequency is unknown (seen in 2 of about 135 products inspected).
+- CLIP tends to read dresses as party wear (section 1: 207 of 250 casual dresses predicted "party"); dress briefs may receive dressier dresses than asked.
+- Women's office briefs on a low budget have few suitable products; all configurations struggle there.
+
 ## 5. Rating
 - **Scale**, per outfit, for its brief:
   - **2** = acceptable as is for this brief: the occasion fits, nothing clashes, formality is consistent
@@ -124,3 +136,6 @@ One rater, who also designed the rules; 20 test briefs (intervals will be wide; 
 - 2026-12-01: increment 4 added (shared 5,000-outfit pool, R0, seeded tie-breaking, pool diagnostics, seed-stability check on dev briefs). No score computed for any test brief.
 - 2026-12-01: increment 5 added (final selection: one product name per result list, for all configurations). R0 changed from "5 random outfits without the rule" to "random order + the same selection", so that every configuration has identical post-processing and R0 cannot repeat a product. Visual diversity measured, not enforced. No score computed for any test brief.
 - 2026-12-01: occasion-check design and decision rule written before running it.
+- 2026-12-01: occasion check run (section 1): rule met (macro-F1 0.415 [0.400, 0.431] vs majority 0.099; all AUCs > 0.5), but casual AUC only 0.530 [0.509, 0.551]; no weight or prompt changed.
+- 2026-12-01: development briefs run with all five configurations (section 2, `reports/05_dev_summary.csv`); starting weights unchanged so far. Test briefs not run.
+- 2026-12-02: flip-flop occasion restriction added after the dev review (see section above); dev briefs re-run; weights unchanged. Test briefs not run.
